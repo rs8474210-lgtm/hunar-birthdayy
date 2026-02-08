@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Hunar 💖</title>
+
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffc3a0,#ffdde1);
+  background-size:400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.countdown {
+  font-size:80px;
+  color:white;
+  margin-top:150px;
+  font-weight:bold;
+}
+
+.section {
+  display:none;
+  padding:20px;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  color:white;
+  font-size:38px;
+  margin-top:20px;
+}
+
+.card{
+  background:white;
+  margin:20px auto;
+  padding:20px;
+  width:85%;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 2s ease;
+  transition: transform 0.5s;
+}
+
+.card:hover{
+  transform:scale(1.05) rotate(-1deg);
+}
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.balloon{
+  position:absolute;
+  width:40px;
+  height:60px;
+  border-radius:50%;
+  animation:float 8s infinite ease-in;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-120vh);}
+}
+
+.footer{
+  font-size:22px;
+  color:white;
+  margin:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="countdown" id="countdown">5</div>
+
+<div class="section" id="mainContent">
+
+<h1>Happy Birthday Hunar 💖🎂</h1>
+
+<div class="card">May your life be filled with endless happiness, love, and success 🌸✨</div>
+<div class="card">May this year bring you closer to your dreams and everything your heart desires 💫</div>
+<div class="card">You deserve a life full of smiles as beautiful as yours 😊💖</div>
+<div class="card">Every day with you feels like a blessing I never want to lose 💕</div>
+<div class="card">You are truly one of the most precious gifts this world has 💝</div>
+<div class="card">I hope your birthday is as sweet and special as you are 🍰🌷</div>
+<div class="card">May happiness follow you wherever you go today and always 🌈</div>
+<div class="card">Your laugh is my favorite sound in the world 🎶💞</div>
+<div class="card">The stars shine brighter because someone like you exists ✨😉</div>
+<div class="card">If I could gift you something, it would be all the love you give multiplied back to you 💘</div>
+<div class="card">You make ordinary moments feel magical just by being there 🌸</div>
+<div class="card">On this beautiful day, I just want you to know how special you are to me 💖</div>
+
+<div class="footer">
+ENJOY YOUR DAY GOD BLESS YOU 💝
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b7b2a0f3.mp3?filename=romantic-background-112190.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+let count=5;
+let countdown=document.getElementById("countdown");
+
+let timer=setInterval(function(){
+count--;
+countdown.innerHTML=count;
+if(count<=0){
+clearInterval(timer);
+countdown.style.display="none";
+document.getElementById("mainContent").style.display="block";
+startHearts();
+startBalloons();
+}
+},1000);
+
+function startHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+}
+
+function startBalloons(){
+for(let i=0;i<12;i++){
+let balloon=document.createElement("div");
+balloon.classList.add("balloon");
+balloon.style.left=Math.random()*100+"vw";
+balloon.style.background=
+["#ff4d6d","#ff85a1","#cdb4db","#a2d2ff","#ffc8dd"][Math.floor(Math.random()*5)];
+balloon.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(balloon);
+}
+}
+</script>
+
+</body>
+</html>
